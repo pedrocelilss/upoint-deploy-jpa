@@ -45,7 +45,7 @@ public class AuthorizationService implements UserDetailsService {
         return userRepository.findByLogin(username);
     }
     public User findById(String id) {
-        return userRepository.findById(id).orElse(null); // Retorna null caso o usuário não seja encontrado
+        return userRepository.findById(id).orElse(null);
     }
 
     @Transactional

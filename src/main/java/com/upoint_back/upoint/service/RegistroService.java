@@ -11,7 +11,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 
@@ -45,7 +47,7 @@ public class RegistroService {
         Registro registro = new Registro();
         registro.setUsuario(user);
         registro.setRegistro(RegistroEnum.valueOf(tipoRegistro));
-        registro.setData_registro(LocalDateTime.now());
+        registro.setData_registro(LocalDateTime.now(ZoneOffset.UTC));
 
 
         return registroRepository.save(registro);
